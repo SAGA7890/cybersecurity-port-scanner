@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cybersecurity Port Scanner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <h1>Cybersecurity Port Scanner</h1>
+        <p>Web-based Network Exposure & Risk Analysis Tool</p>
+    </header>
+
+    <!-- SCAN CARD -->
+    <div class="card">
+        <form method="POST">
+            <div class="form-row">
+                <input type="text" name="target" placeholder="Target IP / Domain" required>
+
+                <select name="scan">
+                    <option value="quick">Quick Scan (1–1024)</option>
+                    <option value="full">Full Scan (1–49151)</option>
+                    <option value="custom">Custom Scan</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <input type="number" name="start" placeholder="Start Port">
+                <input type="number" name="end" placeholder="End Port">
+            </div>
+
+            <button type="submit">Start Scan</button>
+        </form>
+    </div>
+
+    <!-- RESULTS -->
+    {% if results %}
+    <div class="card">
+        <h2>Scan Results</h2>
+
+        <table>
+            <tr>
+                <th>Port</th>
+                <th>Service</th>
+                <th>Risk Level</th>
+            </tr>
+            {% for r in results %}
+            <tr>
+                <td>{{ r[0] }}</td>
+                <td>{{ r[1] }}</td>
+                <td class="risk {{ r[2]|lower }}">{{ r[2] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <p class="location">
+            <b>Server Location:</b> {{ location }}
+        </p>
+    </div>
+    {% endif %}
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            ⚠️ This analysis is based on guideline criteria such as
+            service exposure, encryption usage, and commonly accepted
+            cybersecurity best practices (OWASP / NIST baseline).
+        </p>
+        <p>
+            This tool is intended strictly for educational and authorized
+            security assessment purposes only.
+        </p>
+    </footer>
+
+</div>
+
+</body>
+</html>
